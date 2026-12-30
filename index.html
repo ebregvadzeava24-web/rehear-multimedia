@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RE:HEAR — ინტერაქტიული მულტიმედიური ისტორია სმენის ტექნოლოგიების შესახებ">
+<meta name="theme-color" content="#17101c">
+<title>RE:HEAR — Beyond the Sound</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/leaflet.js" defer></script>
+<script src="vendor/d3.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a href="#history" class="skip-link">ისტორიის დასაწყისზე გადასვლა</a>
+<header class="site-header">
+ <a href="#intro" class="brand" aria-label="RE:HEAR მთავარი">RE<span>:</span>HEAR<span class="brand-dot">.</span></a>
+ <nav aria-label="მთავარი ნავიგაცია">
+  <a href="#history">ისტორია</a><a href="#geography">რუკა</a><a href="#data">მონაცემები</a><a href="#listen">მოსმენა</a><a href="#sources">წყაროები</a>
+ </nav>
+</header>
+<main>
+<section id="intro" class="hero">
+ <div class="hero-inner">
+  <div class="hero-copy">
+   <p class="eyebrow">ინტერაქტიული მულტიმედიური ისტორია</p>
+   <h1>Beyond<br>the <em>Sound.</em></h1>
+   <h2>სმენის მიღმა</h2>
+   <p class="hero-lead">როგორ შეცვალა ტექნოლოგიამ ხმის აღქმა — პირველი ელექტრული მოწყობილობებიდან კოხლეარულ იმპლანტებსა და ციფრულ სმენის აპარატებამდე.</p>
+   <a class="primary-action" href="#history">ისტორიის შესწავლა <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-visual">
+   <div class="sheet-photo hero-photo" data-cell="0" role="img" aria-label="თანამედროვე სმენის აპარატის მქონე ადამიანის პროფილი"></div>
+   <div class="visual-caption"><span>სმენის გამოცდილება ინდივიდუალურია.</span><span>AI ილუსტრაცია</span></div>
+   <div class="orbit orbit-a" aria-hidden="true"></div><div class="orbit orbit-b" aria-hidden="true"></div>
+  </div>
+ </div>
+ <div class="hero-facts">
+  <div><strong id="event-total">17</strong><span>ისტორიული მოვლენა</span></div>
+  <div><strong id="place-total">8</strong><span>გეოგრაფიული წერტილი</span></div>
+  <div><strong id="year-range">1904–2021</strong><span>ისტორიული პერიოდი</span></div>
+ </div>
+</section>
+<section class="intro-band" aria-label="ისტორიის კონცეფცია">
+ <p class="intro-quote">„ხმის გაგონება“ ერთი უნივერსალური გამოცდილება არ არის.</p>
+ <p>ეს ისტორია ტექნოლოგიური აღმოჩენების პარალელურად იკვლევს ხმისადმი წვდომას. ერთი მოვლენის არჩევით შეგიძლია იმავე მომენტს ფოტოებით, დროით ხაზზე, რუკაზე და მონაცემებით შეხედო.</p>
+</section>
+<section id="history" class="section light">
+ <div class="section-heading">
+  <div><p class="eyebrow purple">ადამიანი და ტექნოლოგია</p><h2>როგორ იცვლებოდა სმენა?</h2></div>
+  <p>აირჩიე მოვლენა თაიმლაინზე, ან დაათვალიერე გალერეა. არჩევანი სხვა კომპონენტებშიც ავტომატურად აისახება.</p>
+ </div>
+ <div class="selection-strip" aria-live="polite"><span class="selection-indicator"></span><span id="selection-label">1904 · ოდენსე</span><button id="clear-filter" type="button" hidden>ფილტრის მოხსნა ×</button></div>
+ <div class="history-grid">
+  <article id="gallery" class="gallery-card" aria-label="ინტერაქტიული გალერეა">
+   <div class="gallery-visual">
+    <div id="gallery-image" class="sheet-photo" data-cell="1" role="img" aria-label="ადრეული სმენის მოწყობილობა"></div>
+    <div class="gallery-overlay"><span id="gallery-year">1904</span><div class="gallery-controls"><button type="button" id="gallery-prev" aria-label="წინა მოვლენა">‹</button><span id="gallery-count">1 / 17</span><button type="button" id="gallery-next" aria-label="შემდეგი მოვლენა">›</button></div></div>
+   </div>
+   <p id="image-caption" class="image-caption">ილუსტრაცია</p>
+   <div class="gallery-content">
+    <p class="gallery-meta"><span id="gallery-category"></span><span id="gallery-location"></span></p>
+    <h3 id="gallery-title"></h3><p id="gallery-description"></p>
+    <a id="gallery-source" href="#" target="_blank" rel="noopener noreferrer"></a>
+    <div id="gallery-thumbs" class="gallery-dots" aria-label="მოვლენების პირდაპირი ნავიგაცია"></div>
+   </div>
+  </article>
+  <article class="timeline-card">
+   <div class="panel-heading"><h3>თაიმლაინი</h3><span>1904 — 2021</span></div>
+   <div class="timeline-legend"><span style="--cat:#ac57dc">აპარატი</span><span style="--cat:#f19c72">წვდომა</span><span style="--cat:#58c4bd">ელექტრონიკა</span><span style="--cat:#6b78cf">იმპლანტი</span></div>
+   <div id="timeline-list" class="timeline-list" aria-label="მოვლენები ქრონოლოგიურად"></div>
+  </article>
+ </div>
+</section>
+<section id="geography" class="section dark">
+ <div class="section-heading">
+  <div><p class="eyebrow purple">გეოგრაფია</p><h2>იდეების გლობალური გზა</h2></div>
+  <p>მოვლენები რვა ქალაქსა და კვლევით ცენტრს უკავშირდება. შეარჩიე მარკერი, რომ შესაბამისი ისტორია გაიხსნას.</p>
+ </div>
+ <div class="map-layout">
+   <div class="map-frame">
+     <div id="map" aria-label="სმენის ტექნოლოგიების ისტორიის ინტერაქტიული რუკა"></div>
+     <button id="map-overview" type="button" class="map-reset">ყველა წერტილი</button>
+   </div>
+   <aside class="map-sidebar"><div class="map-active"><span>არჩეული ადგილი</span><h3 id="active-place">ოდენსე · დანია</h3><p id="active-coordinate">55.4038°, 10.4024°</p></div><div id="place-list" class="place-list"></div></aside>
+ </div>
+ <p class="section-note" id="map-status">რუკაზე მოცემულია მოვლენებთან დაკავშირებული ქალაქების წარმომადგენლობითი კოორდინატები, არა კონკრეტული შენობების ზუსტი მისამართები. საზღვრები: Natural Earth / QGIS.</p>
+</section>
+<section id="data" class="section light">
+ <div class="section-heading">
+  <div><p class="eyebrow purple">მონაცემების კუთხით</p><h2>რა შეიცვალა დროთა განმავლობაში?</h2></div>
+  <p>17 შერჩეული ისტორიული ჩანაწერი დაჯგუფებულია ოთხ პერიოდად და ოთხ კატეგორიად. ფერად სეგმენტზე დაჭერით შესაბამისი მოვლენები გამოიყოფა თაიმლაინზე.</p>
+ </div>
+ <div class="data-layout">
+  <article class="chart-card"><div class="panel-heading"><h3>მოვლენები პერიოდის მიხედვით</h3><span>17 ჩანაწერი</span></div><div id="chart-legend" class="chart-legend" aria-label="კატეგორიის ფილტრები"></div><div id="chart" class="chart"></div><p id="chart-detail" class="chart-detail" aria-live="polite"></p></article>
+  <aside class="data-aside"><div class="data-stat"><strong>17</strong><span>შერჩეული ისტორიული ჩანაწერი</span></div><h3>აღმოჩენებიდან ციფრულ დამუშავებამდე</h3><p>ადრეულ პერიოდში მეტი ყურადღება გამაძლიერებლებსა და საზოგადოებრივ სივრცეში წვდომას ეთმობა. ამ შერჩევაში 1970-იან წლებში კოხლეარული იმპლანტების კვლევები დომინირებს, უფრო გვიან კი ციფრული ტექნოლოგიები ჩანს.</p><p class="method-note">ეს არის პროექტისთვის შერჩეული ისტორიული მონაცემების აღწერითი გრაფიკი და არა ყველა გამოგონების სრული სტატისტიკა ან სმენის დაქვეითების გავრცელების მაჩვენებელი. პერიოდები განსხვავებული სიგრძისაა.</p><a href="#history" class="text-link">შერჩეული მოვლენების ნახვა</a></aside>
+ </div>
+</section>
+<section id="listen" class="section listening">
+ <div class="section-heading"><div><p class="eyebrow">ხმოვანი ექსპერიმენტი</p><h2>შეცვალე ხმის აღქმა.</h2></div><p>ერთი გარემოს ჩანაწერი სხვადასხვა ფილტრით დაამუშავე და შეადარე, როგორ იცვლება დეტალების აღქმა.</p></div>
+ <div class="listen-layout">
+  <div class="listen-image sheet-photo" data-cell="5" role="img" aria-label="ციფრული სმენის აპარატი სმარტფონის ფონზე"></div>
+  <div class="audio-panel">
+   <h3>ერთი ხმა, განსხვავებული პერსპექტივები</h3>
+   <p class="audio-disclaimer">ეს არის აუდიოეფექტების შემეცნებითი დემონსტრაცია და არა სმენის დაქვეითების, სმენის აპარატის, იმპლანტის ან ტინიტუსის კლინიკურად ზუსტი სიმულაცია. შეინარჩუნე კომფორტული დაბალი ხმა; შეგიძლია ნებისმიერ დროს გააჩერო.</p>
+   <div id="audio-modes" class="audio-modes" aria-label="აუდიოეფექტის არჩევა"></div>
+   <div class="wave" id="audio-wave" aria-hidden="true"></div>
+   <div class="audio-actions"><button id="audio-play" type="button" class="primary-action">მოსმენა</button><button id="audio-stop" type="button" class="outline-action">გაჩერება</button><label class="volume">ხმა <input id="audio-volume" type="range" min="0" max="0.5" value="0.2" step="0.01" aria-label="ხმის დონე"></label></div>
+   <p id="audio-status" aria-live="polite">ორიგინალი — აუდიო არ ჩაირთვება ავტომატურად.</p>
+   <noscript>აუდიოს მოსასმენად ჩართე JavaScript.</noscript>
+  </div>
+ </div>
+</section>
+<section id="sources" class="section light sources">
+ <div class="section-heading"><div><p class="eyebrow purple">დასკვნა</p><h2>ტექნოლოგია მხოლოდ ნაწილია.</h2></div><p>სმენასთან დაკავშირებული გამოცდილება ინდივიდუალურია. ხმის გარდა, კომუნიკაციას წვდომა, გარემო და ადამიანების არჩევანიც ქმნის.</p></div>
+ <div class="sources-grid"><div><h3>წყაროები</h3><div id="source-list" class="source-list"></div></div><div><h3>მულტიმედია და მეთოდი</h3><p>ისტორიული აღწერები შედგენილია მითითებული წყაროებიდან. ფოტოები ხელოვნური ინტელექტით შექმნილი თემატური ილუსტრაციებია, არა ავთენტური საარქივო მასალა. გარემოს აუდიო — AI-ით შექმნილი ჩანაწერი; ეფექტები — Web Audio API. რუკა: Natural Earth (QGIS-ის გამარტივებული მონაცემები).</p><p>პროექტი აგებულია HTML5, CSS3, Vanilla JavaScript, Leaflet.js და D3.js ტექნოლოგიებით.</p></div></div>
+</section>
+</main>
+<footer><a href="#intro" class="brand">RE<span>:</span>HEAR<span class="brand-dot">.</span></a><span>Beyond the Sound · ინტერაქტიული მულტიმედიური ისტორია</span><a href="#intro">დასაწყისში დაბრუნება ↑</a></footer>
+</body></html>
